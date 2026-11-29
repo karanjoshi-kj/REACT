@@ -4,18 +4,18 @@ import React, { useEffect, useState } from 'react';
 const AxiosAync = () => {
     const [userdata, setuserdata] = useState([]);
 
-    const getdata = async () => {
-        try {
-            const res = await axios.get('https://jsonplaceholder.typicode.com/users');
-            console.log(res);
-            setuserdata(res.data);
-        } catch (error) {
-            console.log(error);
-        }
-    };
+    // const getdata = async () => {
+    //     try {
+    //         const res = await axios.get('https://jsonplaceholder.typicode.com/users');
+    //         console.log(res);
+    //         setuserdata(res.data);
+    //     } catch (error) {
+    //         console.log(error);
+    //     }
+    // };
 
     useEffect(() => {
-        getdata();
+        setuserdata(getdata);
     }, []);
 
     return (
