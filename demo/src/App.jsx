@@ -63,14 +63,16 @@
 // export default App;
 
 import React from 'react'
-import AxiosAync from './components/AXIOS/AxiosAync';
+// import AxiosAync from './components/AXIOS/AxiosAync';
+import AxiosPost from './components/AXIOS/AxiosPost';
 // import Axiosget from './components/AXIOS/Axiosget';
 // import Question1 from './components/AXIOS/Question1';
 
 const App = () => {
   return (
     <div>
-      <AxiosAync/>
+      <AxiosPost/>
+      {/* <AxiosAync/> */}
       {/* <Axiosget/> */}
       {/* <Question1/> */}
     </div>
