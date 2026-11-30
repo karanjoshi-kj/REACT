@@ -1,5 +1,9 @@
 import axios from "axios";
+import { useEffect, useState } from "react";
+
 const AxiosPost = () => {
+  const [postData, setPostData] = useState([]);
+
   const createPost = async () => {
     try {
       const res = await axios.post(
@@ -14,15 +18,26 @@ const AxiosPost = () => {
       console.log(res.status);
       console.log(res);
       console.log(res.data);
+      setPostData([res.data]);
     } catch (error) {
       console.log(error);
     }
   };
-  createPost();
+
+  useEffect(() => {
+    createPost();
+  }, []);
 
   return (
     <div>
       <h1> LEARNING AXIOS POST </h1>
+      {postData.map((item) => (
+        <div key={item.id}>
+          <h2>{item.title}</h2>
+          <p>{item.body}</p>
+          <p>User ID: {item.userId}</p>
+        </div>
+      ))}
     </div>
   );
 };
