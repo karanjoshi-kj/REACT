@@ -8,6 +8,8 @@ const QuestionPost = () => {
     email: " ",
   });
 
+  const [submitdata , setsubmitdata] = useState(null) ;
+
   const handlechange = (e) => {
     setuser({
       ...user,
@@ -37,6 +39,8 @@ const QuestionPost = () => {
     if (responsedata.status === 201) {
       alert("USER CREATED SUCCESSFULLY");
       console.log(responsedata);
+
+      setsubmitdata(responsedata.data)
     } else {
       alert("ERROR");
     }
@@ -66,6 +70,15 @@ const QuestionPost = () => {
         <input type="submit" value="SUBMIT KARO" />
       </form>
 
+      {submitdata && (
+        <div>
+          <h1>SUBMIT DATA</h1>
+          <p><strong>ID : </strong>{submitdata.id}</p>
+          <p><strong>NAME :</strong>{submitdata.name}</p>
+          <p><strong>FATHER :</strong>{submitdata.father}</p>
+          <p><strong>EMAIL :</strong>{submitdata.email}</p>
+        </div>
+      )}
       {/* <button onClick={handlechange}>HIT</button> */}
     </div>
   );
