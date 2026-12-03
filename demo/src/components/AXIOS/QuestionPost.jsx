@@ -1,5 +1,6 @@
 import axios from "axios";
 import React, { useState } from "react";
+import { toast, ToastContainer } from "react-toastify";
 
 const QuestionPost = () => {
   const [user, setuser] = useState({
@@ -37,12 +38,19 @@ const QuestionPost = () => {
 
     const responsedata = await createpost();
     if (responsedata.status === 201) {
-      alert("USER CREATED SUCCESSFULLY");
+      toast.success("USER CREATED SUCCESSFULLY");
+
+      //? TOAST METHODS 
+      toast.warning("USER CREATED SUCCESSFULLY");
+      toast.info("USER CREATED SUCCESSFULLY");
+
+      //? LOADING APNE APP EXIT NAHI HOTA H 
+      // toast.loading("USER CREATED SUCCESSFULLY");
       console.log(responsedata);
 
       setsubmitdata(responsedata.data)
     } else {
-      alert("ERROR");
+           toast.error("ERROR")
     }
   };
   return (
@@ -80,7 +88,14 @@ const QuestionPost = () => {
         </div>
       )}
       {/* <button onClick={handlechange}>HIT</button> */}
+ 
+      <ToastContainer position="bottom-right" autoClose={5000}/>    
+      
     </div>
+// BY DEAFULT VO RIGHT M AATA H TO MSG CHANGE KARNE KE LIYE POSTION ATTRIBUTE KA USE KARTE H .
+// AUR TOAST BY DEFAULT RESPONSIVE BHI HOTA H .
+// AUTOCLOSE ATTRIBUTE IS TO SET TIMER TO REMOVE THE MSG 
+ 
   );
 };
 
