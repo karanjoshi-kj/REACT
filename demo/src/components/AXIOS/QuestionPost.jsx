@@ -38,11 +38,25 @@ const QuestionPost = () => {
     e.preventDefault();
     console.log("data kha h ");
 
-    // Bina data fill kiye submit rokne ke liye validation check
-    if (!user.name.trim() || !user.father.trim() || !user.email.trim()) {
-      toast.error("PEHLE SARA DATA FILL KARO");
-      return;
+// if (!user.name.trim() || !user.father.trim() || !user.email.trim()) {
+//       toast.error("PEHLE SARA DATA FILL KARO");
+//       return;
+//     }
+
+    if(!user.name.trim()){
+      toast.error("FILL THE NAME");
+      return
     }
+    if(!user.father.trim()){
+      toast.error("FILL THE FATHER'S NAME");
+      return
+    }
+    if(!user.email.trim()){
+      toast.error("FILL THE EMAIL");
+      return
+    }
+   
+    
 
     const responsedata = await createpost();
     if (responsedata && responsedata.status === 201) {
@@ -70,21 +84,18 @@ const QuestionPost = () => {
           name="name"
           value={user.name}
           onChange={handlechange}
-          required
         />
         <input
           type="text"
           name="father"
           value={user.father}
           onChange={handlechange}
-          required
         />
         <input
           type="email"
           name="email"
           value={user.email}
           onChange={handlechange}
-          required
         />
         <input type="submit" value="SUBMIT KARO" />
       </form>
