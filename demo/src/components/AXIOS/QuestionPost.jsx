@@ -3,10 +3,11 @@ import React, { useState } from "react";
 import { toast, ToastContainer } from "react-toastify";
 
 const QuestionPost = () => {
+  // Empty string "" use karo taaki khali input sahi se detect ho
   const [user, setuser] = useState({
-    name: " ",
-    father: " ",
-    email: " ",
+    name: "",
+    father: "",
+    email: "",
   });
 
   const [submitdata , setsubmitdata] = useState(null) ;
@@ -29,6 +30,7 @@ const QuestionPost = () => {
       return res;
     } catch (error) {
       console.log("ERROR");
+      return null;
     }
   };
 
@@ -36,8 +38,14 @@ const QuestionPost = () => {
     e.preventDefault();
     console.log("data kha h ");
 
+    // Bina data fill kiye submit rokne ke liye validation check
+    if (!user.name.trim() || !user.father.trim() || !user.email.trim()) {
+      toast.error("PEHLE SARA DATA FILL KARO");
+      return;
+    }
+
     const responsedata = await createpost();
-    if (responsedata.status === 201) {
+    if (responsedata && responsedata.status === 201) {
       toast.success("USER CREATED SUCCESSFULLY");
 
       //? TOAST METHODS 
@@ -62,18 +70,21 @@ const QuestionPost = () => {
           name="name"
           value={user.name}
           onChange={handlechange}
+          required
         />
         <input
           type="text"
           name="father"
           value={user.father}
           onChange={handlechange}
+          required
         />
         <input
           type="email"
           name="email"
           value={user.email}
           onChange={handlechange}
+          required
         />
         <input type="submit" value="SUBMIT KARO" />
       </form>
