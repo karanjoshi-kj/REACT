@@ -38,23 +38,23 @@ const QuestionPost = () => {
     e.preventDefault();
     console.log("data kha h ");
 
-// if (!user.name.trim() || !user.father.trim() || !user.email.trim()) {
-//       toast.error("PEHLE SARA DATA FILL KARO");
-//       return;
-//     }
+if (!user.name.trim() || !user.father.trim() || !user.email.trim()) {
+      toast.error("PEHLE SARA DATA FILL KARO");
+      return;
+    }
 
-    if(!user.name.trim()){
-      toast.error("FILL THE NAME");
-      return
-    }
-    if(!user.father.trim()){
-      toast.error("FILL THE FATHER'S NAME");
-      return
-    }
-    if(!user.email.trim()){
-      toast.error("FILL THE EMAIL");
-      return
-    }
+    // if(!user.name.trim()){
+    //   toast.error("FILL THE NAME");
+    //   return
+    // }
+    // if(!user.father.trim()){
+    //   toast.error("FILL THE FATHER'S NAME");
+    //   return
+    // }
+    // if(!user.email.trim()){
+    //   toast.error("FILL THE EMAIL");
+    //   return
+    // }
    
     
 
