@@ -2,8 +2,25 @@ import axios from "axios";
 import React, { useState } from "react";
 import { toast, ToastContainer } from "react-toastify";
 
+const errormsg = [{
+"type" : "email",
+"message" : "PLZZ FILL THE EMAIL"
+},
+
+{
+"type" : "name",
+"message" : "PLZZ FILL THE NAME"
+},
+
+{
+"type" : "father",
+"message" : "PLZZ FILL THE FATHER'S NAME"
+},
+]
+
 const QuestionPost = () => {
   // Empty string "" use karo taaki khali input sahi se detect ho
+  // const[errormessage , seterrormessage] = useState("");
   const [user, setuser] = useState({
     name: "",
     father: "",
@@ -37,27 +54,18 @@ const QuestionPost = () => {
   const sumbitform = async (e) => {
     e.preventDefault();
     console.log("data kha h ");
-
-if (!user.name.trim() || !user.father.trim() || !user.email.trim()) {
-      toast.error("PEHLE SARA DATA FILL KARO");
-      return;
-    }
-
-    // if(!user.name.trim()){
-    //   toast.error("FILL THE NAME");
-    //   return
-    // }
-    // if(!user.father.trim()){
-    //   toast.error("FILL THE FATHER'S NAME");
-    //   return
-    // }
-    // if(!user.email.trim()){
-    //   toast.error("FILL THE EMAIL");
-    //   return
-    // }
-   
     
 
+    const emptydata = errormsg.find((field) => {
+      return (user[field.type].trim() === "")
+    }) 
+console.log(emptydata , "YAHI DATA H ");
+
+if (emptydata) {
+      toast.error(emptydata.message)
+    }
+  
+   
     const responsedata = await createpost();
     if (responsedata && responsedata.status === 201) {
       toast.success("USER CREATED SUCCESSFULLY");
