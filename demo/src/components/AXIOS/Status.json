@@ -1,0 +1,30 @@
+[
+    {
+        "id" : 1 ,
+        "status" : 200 ,
+        "type" : "ok" ,
+        "message" : "Request successful",
+        "toastinfo" : "success"
+    },
+    {
+        "id" : 2 ,
+        "status" : 201 ,
+        "type" : "created" ,
+        "message" : "New data successfully created",
+        "toastinfo" : "success"
+    },
+    {
+        "id" : 3 ,
+        "status" : 202 ,
+        "type" : "accepted" ,
+        "message" : "Request accepted for processing",
+        "toastinfo" : "success"
+    },
+    {
+        "id" : 4 ,
+        "status" : 401 ,
+        "type" : "rejected" ,
+        "message" : "Request not accepted for processing",
+        "toastinfo" : "error"
+}
+]
