@@ -1,30 +1,36 @@
-[
+{
+  "success": [
     {
-        "id" : 1 ,
-        "status" : 200 ,
-        "type" : "ok" ,
-        "message" : "Request successful",
-        "toastinfo" : "success"
+      "id": 1,
+      "status": 200,
+      "type": "ok",
+      "message": "Request successful"
     },
     {
-        "id" : 2 ,
-        "status" : 201 ,
-        "type" : "created" ,
-        "message" : "New data successfully created",
-        "toastinfo" : "success"
+      "id": 2,
+      "status": 201,
+      "type": "created",
+      "message": "New data successfully created"
     },
     {
-        "id" : 3 ,
-        "status" : 202 ,
-        "type" : "accepted" ,
-        "message" : "Request accepted for processing",
-        "toastinfo" : "success"
+      "id": 3,
+      "status": 202,
+      "type": "accepted",
+      "message": "Request accepted for processing"
+    }
+  ],
+  "error": [
+    {
+      "id": 4,
+      "status": 401,
+      "type": "rejected",
+      "message": "Request not accepted for processing"
     },
     {
-        "id" : 4 ,
-        "status" : 401 ,
-        "type" : "rejected" ,
-        "message" : "Request not accepted for processing",
-        "toastinfo" : "error"
+      "id": 5,
+      "status": 400,
+      "type": "bad_request",
+      "message": "Invalid request"
+    }
+  ]
 }
-]

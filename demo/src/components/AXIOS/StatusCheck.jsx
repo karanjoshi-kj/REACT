@@ -67,21 +67,22 @@ if (emptydata) {
     }
   
    
-    // const responsedata = await createpost();
-    const responsedata = {
-      status : 401,
-    }
+    const responsedata = await createpost();
+    // const responsedata = {
+    //   status : 401,
+    // }
 
-    Status.map((f) => {
-      const {
-        status ,
-        message , 
-        toastinfo
-      } = f ; 
- if (responsedata && responsedata.status === status) {
-  toast[toastinfo](message);  
-    } 
-    })
+    if (responsedata) {
+      const successItem = Status.success.find((f) => f.status === responsedata.status);
+      const errorItem = Status.error.find((f) => f.status === responsedata.status);
+
+      if (successItem) {
+        toast.success(successItem.message);
+      }
+      if (errorItem) {
+        toast.error(errorItem.message);
+      }
+    }
 //    else {
 //            toast.error("ERROR")
 //     }
