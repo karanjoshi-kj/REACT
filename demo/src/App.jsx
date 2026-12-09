@@ -67,19 +67,19 @@ import React from 'react'
 // import AxiosPost from './components/AXIOS/AxiosPost';
 // import QuestionPost from './components/AXIOS/QuestionPost';
 // import StatusCheck from './components/AXIOS/StatusCheck';
-import Axiosminiproject from './components/AXIOS/Axiosminiproject';
-// import Axiosget from './components/AXIOS/Axiosget';
+// import Axiosminiproject from './components/AXIOS/Axiosminiproject';
+import Axiosget from './components/AXIOS/Axiosget';
 // import Question1 from './components/AXIOS/Question1';
 
 const App = () => {
   return (
     <div>
-      <Axiosminiproject/>
+      {/* <Axiosminiproject/> */}
       {/* <StatusCheck/> */}
       {/* <QuestionPost/> */}
       {/* <AxiosPost/> */}
       {/* <AxiosAync/> */}
-      {/* <Axiosget/> */}
+      <Axiosget/>
       {/* <Question1/> */}
     </div>
   )

@@ -5,7 +5,7 @@ const Axiosget = () => {
     const[userdata , setuserdata] = useState([]);
 
     useEffect(()=>{
-        axios.get("https://jsonplaceholder.typicode.com/users").then((res)=>{
+        axios.get("http://localhost:5000/api/students").then((res)=>{
             console.log(res); //? IT WILL PRINT ALL VALUES IN THE CONSOLE .
             setuserdata(res.data); //? TO PRINT ONLY DATA IN THE CONSOLE .
         }).catch((e)=>{
@@ -15,13 +15,13 @@ const Axiosget = () => {
   return (
     <div>
       <h1>LEARNING AXIOS</h1>
-      {userdata.map((user)=>(
+      {/* {userdata.map((user)=>(
         <div key={user.id}>
             <h1>{user.name}</h1>
             <p>{user.username}</p>
             <p>{user.email}</p>
         </div>
-      ))}
+      ))} */}
     </div>
   )
 }
