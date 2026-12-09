@@ -5,23 +5,26 @@ const Axiosget = () => {
     const[userdata , setuserdata] = useState([]);
 
     useEffect(()=>{
-        axios.get("http://localhost:5000/api/students").then((res)=>{
-            console.log(res); //? IT WILL PRINT ALL VALUES IN THE CONSOLE .
-            setuserdata(res.data); //? TO PRINT ONLY DATA IN THE CONSOLE .
-        }).catch((e)=>{
+        axios.get("http://localhost:5000/api/students").then((response)=>{
+            console.log(response); //? IT WILL PRINT ALL VALUES IN THE CONSOLE .
+            setuserdata(response.data.data); //? TO PRINT ONLY DATA IN THE CONSOLE .
+        console.log(response.data.message);
+        
+          }).catch((e)=>{
             console.log(e);
         })
     },[]);
   return (
     <div>
       <h1>LEARNING AXIOS</h1>
-      {/* {userdata.map((user)=>(
+      {userdata.map((user)=>(
         <div key={user.id}>
             <h1>{user.name}</h1>
-            <p>{user.username}</p>
+            <p>{user.course}</p>
             <p>{user.email}</p>
+            <p>{user.semester}</p>
         </div>
-      ))} */}
+      ))}
     </div>
   )
 }
