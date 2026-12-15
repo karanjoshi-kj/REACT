@@ -68,7 +68,8 @@ import React from 'react'
 // import QuestionPost from './components/AXIOS/QuestionPost';
 // import StatusCheck from './components/AXIOS/StatusCheck';
 // import Axiosminiproject from './components/AXIOS/Axiosminiproject';
-import Axiosget from './components/AXIOS/Axiosget';
+// import Axiosget from './components/AXIOS/Axiosget';
+import Backendpost from './components/AXIOS/Backendpost';
 // import Question1 from './components/AXIOS/Question1';
 
 const App = () => {
@@ -79,7 +80,8 @@ const App = () => {
       {/* <QuestionPost/> */}
       {/* <AxiosPost/> */}
       {/* <AxiosAync/> */}
-      <Axiosget/>
+      {/* <Axiosget/> */}
+      <Backendpost />
       {/* <Question1/> */}
     </div>
   )
