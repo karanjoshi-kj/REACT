@@ -38,7 +38,7 @@ const StatusCheck = () => {
   };
 
   const createpost = async (e) => {
-    console.log("CHEKC DATA");
+    console.log("CHEKC DATA")
 
     try {
       const res = await axios.post(
