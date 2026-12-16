@@ -14,7 +14,6 @@ const BackendPost2 = () => {
     qualification: "",
     percentage: "",
   });
-
   const handlechange = (e) => {
     setuserdata({
       ...userdata,
