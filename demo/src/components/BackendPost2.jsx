@@ -13,8 +13,7 @@ const BackendPost2 = () => {
     course: "",
     qualification: "",
     percentage: "",
-  });
-  
+  }); 
   const handlechange = (e) => {
     setuserdata({
       ...userdata,
