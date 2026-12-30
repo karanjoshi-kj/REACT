@@ -1,6 +1,5 @@
 import axios from "axios";
 import React, { useState } from "react";
-
 const BackendPost2 = () => {
   const [userdata, setuserdata] = useState({
     studentName: "",
